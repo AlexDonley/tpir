@@ -43,7 +43,7 @@ const GAME_DATA = {
     ]
   },
   climb: {
-    limit: 250,                     // the climber falls after going OVER this many steps
+    limit: 500,                     // the climber falls after going OVER this many steps
     items: [
 
       { name: "Fan", price: 880, image: "img/cliff/fan-880.png" },

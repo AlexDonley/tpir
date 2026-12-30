@@ -15,9 +15,9 @@ function menu(){
   }
   app.innerHTML = `<h1>Classroom Price Games</h1>
     <div class="row">
-    <div class="card"><h2>Price Reveal</h2><p>Flip through every item and uncover its price.</p><button onclick="revealGame()">Play</button></div>
-    <div class="card"><h2>Summit Climb</h2><p>Every dollar you miss by moves the climber up.</p><button onclick="climbGame()">Play</button></div>
-    <div class="card"><h2>Budget Basket</h2><p>Shop until your total lands in the target range.</p><button onclick="groceryGame()">Play</button></div>
+    <div class="card"><h2>Price Reveal</h2><p>Flip through shuffled items and uncover their prices.</p><button onclick="revealGame()">Play</button></div>
+    <div class="card"><h2>Mountain Climb</h2><p>Every dollar you miss moves the climber up.</p><button onclick="climbGame()">Play</button></div>
+    <div class="card"><h2>Grocery Game</h2><p>Shop until your total is between a lower price and higher price.</p><button onclick="groceryGame()">Play</button></div>
     </div>`;
 }
 function start(title, html, again){
@@ -60,8 +60,7 @@ function nextItem(){
 }
 function revealGame(){
   let item, shown;
-  start("Price Reveal", `<div class="card" id="stage"></div><button id="act"></button>
-    <p><small>Click the card or button to reveal (Space also works). Click the picture to enlarge it.</small></p>`,
+  start("Price Reveal", `<div class="card" id="stage"></div><button id="act"></button>`,
     () => { queue = []; revealGame(); });
   const next = () => {
     item = nextItem(); shown = false;
@@ -95,7 +94,7 @@ function climbGame(){
     const size = Math.min(3, deck.length);   // the last round may be short
     let n = 0, steps = 0;
     round++;
-    start(`Summit Climb: Round ${round}`, `<div class="cols"><div class="card">
+    start(`Mountain Climb: Round ${round}`, `<div class="cols"><div class="card">
       <svg viewBox="0 0 620 320" role="img" aria-label="Climber on a mountain">
         <polygon points="40,280 560,50 575,310 40,310" fill="#3d7068"/>
         <polygon points="495,79 560,50 564,108 540,95 522,110" fill="white"/>
@@ -152,7 +151,7 @@ function groceryGame(){
   const bought = items.map(() => 0);
   let cents = 0, over = false;
   const C = n => Math.round(n * 100);
-  start(`Budget Basket: Round ${round}`, `<p>Finish between <b>${money(min)}</b> and <b>${money(max)}</b>. Don't go over!</p>
+  start(`Grocery Game: Round ${round}`, `<p>Finish between <b>${money(min)}</b> and <b>${money(max)}</b>. Don't go over!</p>
     <p class="big" id="total"></p><p class="big" id="msg" aria-live="polite">&nbsp;</p>
     <div class="row">${items.map((it,i) => `<div class="card"><div class="crop" id="p${i}">${pic(it)}</div><h3>${esc(it.name)}</h3>
       <p id="info${i}">Price hidden</p>
@@ -160,7 +159,7 @@ function groceryGame(){
       <p><button id="b${i}">Buy</button></p></div>`).join("")}</div>
     <div id="reveal"></div><p><button id="nextRound">Next round</button></p>`, groceryGame);
   $("nextRound").onclick = playRound;
-  const total = () => $("total").textContent = "Total: $" + (cents / 100).toFixed(2);
+  const total = () => $("total").textContent = "Total: $" + (cents / 100);
   total();
   items.forEach((it,i) => $("b"+i).onclick = () => {
     const q = Number($("q"+i).value);
@@ -169,9 +168,9 @@ function groceryGame(){
     $("info"+i).textContent = `${money(it.price)} each, bought ${bought[i]}`;
     if (oneVisitPerItem) $("b"+i).disabled = $("q"+i).disabled = true;
     const all = bought.every(x => x > 0);
-    if (cents > C(max)) finish("Over budget. You lose!", false);
-    else if (cents >= C(min)) finish("In the range. You win!", true);
-    else if (all) finish("Everything is bought, but you're short.", false);
+    if (cents > C(max)) finish("Your total went over. You lose!", false);
+    else if (cents >= C(min)) finish("You're between 550 and 600. You win!", true);
+    else if (all) finish("Your total went under. You lose!", false);
   });
   function finish(text, won){
     over = true;
