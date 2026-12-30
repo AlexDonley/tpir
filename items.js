@@ -31,7 +31,15 @@ const GAME_DATA = {
       { name: "Mario Party", price: 1590, image: "img/clock/Mario-Party-1590.png" },
       { name: "Massage Chair", price: 108000, image: "img/clock/massage-chair-108000.png" },
       { name: "Oven", price: 1690, image: "img/clock/oven-1690.png" },
-      { name: "TV", price: 18900, image: "img/clock/TV-18900.png" }
+      { name: "TV", price: 18900, image: "img/clock/TV-18900.png" },
+
+      { name: "Bluetooth Microphone", price: 499, image: "img/clock/bluetooth-teaching-mic-499.png" },
+      { name: "Cat Ear Headphones", price: 299, image: "img/clock/cat-ear-headphones-299.png" },
+      { name: "MP4 Player", price: 988, image: "img/clock/MP4-player-988.png" },
+      { name: "Karaoke Machine", price: 3390, image: "img/clock/karaoke-machine-3390.png" },
+      { name: "Presenter with Laser Pointer", price: 1765, image: "img/clock/laser-pointer-1765.png" },
+      { name: "Rainbow Roll Up Piano", price: 1180, image: "img/clock/rainbow-piano-1180.png" },
+      { name: "Speaker Set", price: 35900, image: "img/clock/speaker-set-35900.png" }
     ]
   },
   climb: {

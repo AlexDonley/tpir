@@ -40,14 +40,17 @@ function guessForm(onGuess){
 const answers = items => items.map(i => `${esc(i.name)}: ${money(i.price)}`).join("<br>");
 
 let queue = [], last;
+// function allItems(){
+//   const d = GAME_DATA, seen = new Map();
+//   [d.extra, d.clock, d.climb, d.grocery].forEach(g => g && g.items.forEach(i => seen.set(i.name, i)));
+//   return [...seen.values()];
+// }
 function allItems(){
-  const d = GAME_DATA, seen = new Map();
-  [d.extra, d.clock, d.climb, d.grocery].forEach(g => g && g.items.forEach(i => seen.set(i.name, i)));
-  return [...seen.values()];
+  return GAME_DATA.clock.items;
 }
 function nextItem(){
   if (!queue.length) {
-    queue = allItems();
+    queue = [...allItems()];
     for (let i = queue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j], queue[i]];
     }
